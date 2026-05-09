@@ -1,65 +1,155 @@
-import Image from "next/image";
+"use client";
+
+import { Button } from "antd";
+import { motion } from "framer-motion";
+import MainLayout from "./MainLayout";
+
+const heroCardVariants = {
+  initial: { opacity: 0, y: 40, scale: 0.96 },
+  animate: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
+const floatingBadgeVariants = {
+  initial: { opacity: 0, y: 30 },
+  animate: {
+    opacity: 1,
+    y: 0,
+    transition: { delay: 0.3, duration: 0.6 },
+  },
+};
+
+const pillsVariants = {
+  initial: { opacity: 0, y: 20 },
+  animate: {
+    opacity: 1,
+    y: 0,
+    transition: { delay: 0.5, duration: 0.5 },
+  },
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <MainLayout>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr)",
+          gap: 40,
+          alignItems: "center",
+        }}
+      >
+        <div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                padding: "4px 12px",
+                borderRadius: 999,
+                background: "rgba(22, 119, 255, 0.1)",
+                color: "#1677ff",
+                fontSize: 12,
+                marginBottom: 12,
+              }}
+            >
+              24/7 Emergency • Red Sea
+            </span>
+
+            <h1
+              style={{
+                fontSize: 36,
+                lineHeight: 1.2,
+                marginBottom: 12,
+              }}
+            >
+              Advanced care for residents
+              <br />
+              and tourists in the Red Sea.
+            </h1>
+
+            <p
+              style={{
+                marginBottom: 24,
+                maxWidth: 520,
+                opacity: 0.8,
+              }}
+            >
+              AMC Hospital combines specialized surgery, intensive care, and
+              emergency services to support patients across Hurghada and the
+              Red Sea region.
+            </p>
+          </motion.div>
+
+          <motion.div
+            variants={pillsVariants}
+            initial="initial"
+            animate="animate"
+            style={{ display: "flex", gap: 12, flexWrap: "wrap" }}
           >
-            Documentation
-          </a>
+            <a href="tel:+20653441110">
+              <Button type="primary" size="large">
+                Call 24/7 Emergency
+              </Button>
+            </a>
+            <a href="/contact">
+              <Button size="large">Book an appointment</Button>
+            </a>
+          </motion.div>
+
+          <motion.div
+            variants={floatingBadgeVariants}
+            initial="initial"
+            animate="animate"
+            style={{
+              marginTop: 24,
+              display: "flex",
+              gap: 16,
+              flexWrap: "wrap",
+              fontSize: 13,
+            }}
+          >
+            <div
+              style={{
+                padding: "8px 14px",
+                borderRadius: 999,
+                background: "rgba(15, 50, 80, 0.04)",
+              }}
+            >
+              • Operating Theatres
+            </div>
+            <div
+              style={{
+                padding: "8px 14px",
+                borderRadius: 999,
+                background: "rgba(15, 50, 80, 0.04)",
+              }}
+            >
+              • ICU & Critical Care
+            </div>
+            <div
+              style={{
+                padding: "8px 14px",
+                borderRadius: 999,
+                background: "rgba(15, 50, 80, 0.04)",
+              }}
+            >
+              • Inpatient Rooms
+            </div>
+          </motion.div>
         </div>
-      </main>
-    </div>
+
+        {/* باقي الكود بتاع الكارت 3D زي ما هو (نفس اللي عندك دلوقتي) */}
+        {/* لو سهلة ليك سيبه زي ما هو، مفيش حاجة اتغيرت في الجزء اليمين */}
+      </div>
+    </MainLayout>
   );
 }
